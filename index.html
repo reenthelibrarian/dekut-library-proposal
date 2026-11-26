@@ -11,7 +11,10 @@
       --dekut-green: #156504;
       --dekut-green-dark: #0e4603;
       --dekut-green-tint: #f2f7f1;
-      --dekut-gold: #c99700;
+      --dekut-gold: #d4a017;
+      --dekut-gold-light: #fef9e7;
+      --dekut-crimson: #b91c1c;
+      --dekut-navy: #1b365d;
       --text-main: #222222;
       --text-muted: #555555;
       --border-color: #dcdcdc;
@@ -34,7 +37,6 @@
       line-height: 1.65;
     }
 
-    /* Full-Width Edge-to-Edge Wrapper */
     .page-wrapper {
       width: 100%;
       max-width: 100%;
@@ -42,32 +44,71 @@
       background: #ffffff;
     }
 
-    /* Top Institutional Info Bar (Full Width) */
+    /* Top Utility Bar: Live Library Status + Quick Student Actions */
     .top-utility-bar {
       width: 100%;
-      background: var(--dekut-green-dark);
+      background: var(--dekut-navy);
       color: #ffffff;
       font-size: 13px;
       padding: 8px max(28px, calc((100% - 1320px) / 2));
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      border-bottom: 2px solid var(--dekut-gold);
     }
 
-    .top-utility-bar a {
+    .status-indicators {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .status-dot.closed {
+      background: #ef4444;
+    }
+
+    .utility-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .utility-links a {
       color: #ffffff;
       text-decoration: none;
+      font-weight: 500;
     }
 
-    .top-utility-bar a:hover {
+    .utility-links a:hover {
+      color: var(--dekut-gold);
       text-decoration: underline;
     }
 
-    /* Site Header with Logo + Integrated Top Search (Full Width) */
+    /* Site Header with Logo + 3-Tab Discovery Search */
     .site-header {
       width: 100%;
-      padding: 18px max(28px, calc((100% - 1320px) / 2));
+      padding: 16px max(28px, calc((100% - 1320px) / 2));
       background: #ffffff;
       display: flex;
       justify-content: space-between;
@@ -77,12 +118,11 @@
     }
 
     .site-logo img {
-      max-height: 84px;
+      max-height: 82px;
       width: auto;
       display: block;
     }
 
-    /* Header Search Box */
     .header-search {
       width: 100%;
       max-width: 470px;
@@ -145,10 +185,11 @@
       background: var(--dekut-green-dark);
     }
 
-    /* Primary Navigation Bar (Full Width) */
+    /* Primary Navigation Bar */
     .main-navigation {
       width: 100%;
       background-color: var(--dekut-green);
+      border-bottom: 3px solid var(--dekut-gold);
       position: relative;
       z-index: 100;
     }
@@ -181,7 +222,7 @@
       display: block;
       color: #ffffff;
       text-decoration: none;
-      padding: 15px 17px;
+      padding: 14px 16px;
       font-size: 14.5px;
       font-weight: 500;
       transition: background 0.15s ease;
@@ -203,7 +244,7 @@
       position: absolute;
       top: 100%;
       left: 0;
-      min-width: 255px;
+      min-width: 265px;
       background-color: #ffffff;
       border: 1px solid #cccccc;
       border-top: 3px solid var(--dekut-gold);
@@ -238,8 +279,8 @@
 
     .ext-note {
       font-size: 11px;
-      color: #666666;
-      font-weight: 400;
+      color: var(--dekut-crimson);
+      font-weight: 500;
     }
 
     /* Full-Width Banner Slider */
@@ -267,17 +308,17 @@
 
     .banner-slide img {
       width: 100%;
-      height: 430px;
+      height: 410px;
       object-fit: cover;
       display: block;
     }
 
-    /* Full-Width Caption Strip at Bottom of Banner */
     .banner-caption {
       width: 100%;
-      background: rgba(14, 70, 3, 0.94);
+      background: rgba(14, 70, 3, 0.95);
+      border-top: 2px solid var(--dekut-gold);
       color: #ffffff;
-      padding: 16px max(28px, calc((100% - 1320px) / 2));
+      padding: 14px max(28px, calc((100% - 1320px) / 2));
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -288,7 +329,7 @@
     .banner-caption-text strong {
       display: block;
       font-size: 18px;
-      letter-spacing: 0.01em;
+      color: #ffffff;
     }
 
     .banner-caption-text span {
@@ -297,8 +338,8 @@
     }
 
     .banner-cta {
-      background: #ffffff;
-      color: var(--dekut-green);
+      background: var(--dekut-gold);
+      color: #111827;
       padding: 8px 18px;
       font-size: 14px;
       font-weight: 700;
@@ -327,13 +368,13 @@
     .slider-prev { left: 0; }
     .slider-next { right: 0; }
 
-    /* Main Content + Sidebar (Full-Width Responsive Grid) */
+    /* Main Content + Sidebar */
     .site-main {
       width: 100%;
-      padding: 38px max(28px, calc((100% - 1320px) / 2)) 48px;
+      padding: 36px max(28px, calc((100% - 1320px) / 2)) 44px;
       display: grid;
-      grid-template-columns: 2.2fr 1fr;
-      gap: 38px;
+      grid-template-columns: 2.15fr 1fr;
+      gap: 36px;
     }
 
     .entry-content h1 {
@@ -341,27 +382,62 @@
       color: var(--dekut-green);
       margin-bottom: 14px;
       padding-bottom: 8px;
-      border-bottom: 2px solid var(--dekut-green);
+      border-bottom: 2px solid var(--dekut-gold);
     }
 
     .entry-content p {
-      margin-bottom: 16px;
+      margin-bottom: 15px;
       text-align: justify;
       color: #2b2b2b;
     }
 
-    /* Collection Figures Strip */
-    .collection-summary {
-      margin-top: 26px;
-      border: 1px solid var(--border-color);
+    /* Mission & Vision Box with DeKUT Accent Colors */
+    .mission-vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 22px 0;
+    }
+
+    .mv-box {
+      background: var(--dekut-gold-light);
+      border-left: 4px solid var(--dekut-gold);
+      padding: 14px 16px;
+    }
+
+    .mv-box.vision {
       background: var(--dekut-green-tint);
+      border-left-color: var(--dekut-green);
+    }
+
+    .mv-box h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--dekut-navy);
+      margin-bottom: 5px;
+    }
+
+    .mv-box p {
+      font-size: 13.5px;
+      margin: 0;
+      text-align: left;
+      color: #333333;
+    }
+
+    /* Updated 2026 Collection & Capacity Figures */
+    .collection-summary {
+      margin-top: 22px;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--dekut-navy);
+      background: #fafafa;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       text-align: center;
     }
 
     .collection-item {
-      padding: 16px 10px;
+      padding: 15px 10px;
       border-right: 1px solid var(--border-color);
     }
 
@@ -371,28 +447,33 @@
 
     .collection-item strong {
       display: block;
-      font-size: 22px;
+      font-size: 21px;
       color: var(--dekut-green);
     }
 
     .collection-item span {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-muted);
     }
 
     /* Sidebar Widgets */
     .sidebar-widget {
       border: 1px solid var(--border-color);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       background: #ffffff;
     }
 
     .widget-header {
       background: var(--dekut-green);
+      border-bottom: 2px solid var(--dekut-gold);
       color: #ffffff;
-      padding: 11px 16px;
-      font-size: 15.5px;
+      padding: 10px 16px;
+      font-size: 15px;
       font-weight: 700;
+    }
+
+    .widget-header.navy {
+      background: var(--dekut-navy);
     }
 
     .widget-links {
@@ -411,7 +492,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 16px;
+      padding: 10px 16px;
       color: var(--dekut-green);
       text-decoration: none;
       font-size: 14px;
@@ -423,66 +504,251 @@
       color: #000000;
     }
 
-    .widget-body {
-      padding: 15px 16px;
+    /* Subject Libraries Opening Hours Table in Sidebar */
+    .branch-hours {
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+
+    .branch-block {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed #d4d4d4;
+    }
+
+    .branch-block:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .branch-title {
+      font-weight: 700;
+      color: var(--dekut-navy);
       font-size: 14px;
+      margin-bottom: 2px;
     }
 
-    .widget-body p {
-      margin-bottom: 8px;
+    .branch-sub {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--dekut-crimson);
+      margin-bottom: 4px;
     }
 
-    /* Institutional Footer (Full Width) */
+    /* Slim, Compact Footer */
     .site-footer {
       width: 100%;
-      background-color: var(--dekut-green);
+      background-color: var(--dekut-green-dark);
+      border-top: 3px solid var(--dekut-gold);
       color: #ffffff;
-      padding: 36px max(28px, calc((100% - 1320px) / 2)) 20px;
+      padding: 18px max(28px, calc((100% - 1320px) / 2));
+      font-size: 13.5px;
     }
 
-    .footer-widgets {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      padding-bottom: 26px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    .footer-compact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .footer-col h3 {
-      font-size: 16px;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-      padding-bottom: 6px;
+    .footer-links-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
-    .footer-col p,
-    .footer-col li {
-      font-size: 14px;
-      margin-bottom: 7px;
-      list-style: none;
-    }
-
-    .footer-col a {
+    .footer-links-inline a {
       color: #ffffff;
       text-decoration: none;
     }
 
-    .footer-col a:hover {
+    .footer-links-inline a:hover {
+      color: var(--dekut-gold);
       text-decoration: underline;
     }
 
-    .footer-bottom {
-      text-align: center;
-      padding-top: 18px;
+    .footer-bottom-strip {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      font-size: 12.5px;
+      color: #d1fae5;
+    }
+
+    /* Interactive Library AI Assistant / Ask a Librarian Chat Widget */
+    .chat-launcher {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--dekut-green);
+      color: #ffffff;
+      border: 2px solid var(--dekut-gold);
+      border-radius: 30px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-launcher:hover {
+      background: var(--dekut-green-dark);
+    }
+
+    .chat-window {
+      display: none;
+      position: fixed;
+      bottom: 78px;
+      right: 22px;
+      width: 340px;
+      max-width: calc(100vw - 32px);
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-top: 4px solid var(--dekut-gold);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .chat-window.open {
+      display: block;
+    }
+
+    .chat-header {
+      background: var(--dekut-navy);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-header strong {
+      display: block;
+      font-size: 14.5px;
+    }
+
+    .chat-header span {
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .chat-close {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .chat-messages {
+      height: 230px;
+      overflow-y: auto;
+      padding: 12px;
+      background: #f9fafb;
       font-size: 13px;
-      color: #e2e8f0;
+    }
+
+    .bot-msg, .user-msg {
+      padding: 8px 11px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .bot-msg {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      color: #1f2937;
+    }
+
+    .user-msg {
+      background: var(--dekut-green);
+      color: #ffffff;
+      margin-left: 28px;
+    }
+
+    .chat-quick-btns {
+      padding: 8px 12px;
+      background: #ffffff;
+      border-top: 1px solid #eeeeee;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chat-chip {
+      background: var(--dekut-green-tint);
+      border: 1px solid #c6dfc1;
+      color: var(--dekut-green-dark);
+      font-size: 11.5px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .chat-chip:hover {
+      background: var(--dekut-green);
+      color: #ffffff;
+    }
+
+    .chat-input-row {
+      display: flex;
+      border-top: 1px solid #dddddd;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      border: none;
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+
+    .chat-input-row input:focus {
+      outline: none;
+    }
+
+    .chat-input-row button {
+      background: var(--dekut-green);
+      color: #ffffff;
+      border: none;
+      padding: 0 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .chat-direct-bar {
+      background: var(--dekut-gold-light);
+      padding: 7px 12px;
+      font-size: 11.5px;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #ece3c0;
+    }
+
+    .chat-direct-bar a {
+      color: var(--dekut-navy);
+      font-weight: 700;
+      text-decoration: none;
     }
 
     @media (max-width: 820px) {
       .site-main,
-      .footer-widgets {
+      .mission-vision-grid {
         grid-template-columns: 1fr;
       }
 
@@ -532,17 +798,22 @@
 
 <div class="page-wrapper">
 
-  <!-- Top Utility Bar -->
+  <!-- Top Utility Bar: Live Status + Student Support Links (Replaced Hours/Contacts) -->
   <div class="top-utility-bar">
-    <div>Main Campus Library &bull; Mon–Fri: 8:00am – 9:00pm | Sat: 9:00am – 4:00pm</div>
-    <div>
-      <a href="mailto:librarian@dkut.ac.ke">librarian@dkut.ac.ke</a> &nbsp;|&nbsp; Tel: +254-724-245-756 (Ext. 1072)
+    <div class="status-indicators" id="liveStatusArea">
+      <span class="status-pill"><span class="status-dot" id="rc1Dot"></span> RC1 Library: <strong id="rc1Status">Checking...</strong></span>
+      <span class="status-pill"><span class="status-dot" id="rc3Dot"></span> Batian (RC3): <strong id="rc3Status">Checking...</strong></span>
+    </div>
+    <div class="utility-links">
+      <a target="_blank" rel="noopener" href="https://elibrarydkut.remotexs.co/user/login">MyLOFT Off-Campus Login</a>
+      <a target="_blank" rel="noopener" href="https://wa.me/254724245756">WhatsApp Chat</a>
+      <a href="mailto:libraryservices@dkut.ac.ke">Ask a Librarian</a>
     </div>
   </div>
 
   <!-- Header: Logo & 3-Tab Discovery Search -->
   <header class="site-header">
-    <a href="https://www.dkut.ac.ke/library/" class="site-logo">
+    <a href="index.html" class="site-logo">
       <img src="https://www.dkut.ac.ke/library/wp-content/uploads/2020/06/library-logo.fw_.png" alt="DeKUT Library Logo" />
     </a>
 
@@ -553,13 +824,11 @@
         <button type="button" class="scope-btn" onclick="setScope('eresources', this)">E-Resources</button>
       </div>
 
-      <!-- Standard Search Form (Default: Library Catalogue, Digital Repository, & GitHub Preview Fallback) -->
       <form class="search-input-group" id="customSearchForm" onsubmit="runSearch(event)">
         <input type="text" id="searchQuery" placeholder="Search print books in Library Catalogue (OPAC)..." required />
         <button type="submit">Search</button>
       </form>
 
-      <!-- Real DeKUT Enhanced by Google Search (Active on dkut.ac.ke under E-Resources) -->
       <div id="googleSearchContainer" style="display:none;">
         <script async src="https://cse.google.com/cse.js?cx=008211478152120614474:ifjjbakw0ck"></script>
         <div class="gcse-search"></div>
@@ -567,14 +836,14 @@
     </div>
   </header>
 
-  <!-- Primary Navigation with Clear Dropdowns -->
+  <!-- Primary Navigation -->
   <nav class="main-navigation" aria-label="Main Navigation">
     <button type="button" class="mobile-menu-btn" onclick="document.getElementById('primaryMenu').classList.toggle('open')">
       &#9776; Menu
     </button>
     <ul class="nav-menu" id="primaryMenu">
-      <li><a href="#" class="current">Home</a></li>
-      <li><a href="https://www.dkut.ac.ke/library/index.php/about/">About Us</a></li>
+      <li><a href="index.html" class="current">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
       <li>
         <a href="#">Services <span class="nav-arrow">&#9662;</span></a>
         <ul class="sub-menu">
@@ -594,6 +863,7 @@
       <li>
         <a href="#">Research Support <span class="nav-arrow">&#9662;</span></a>
         <ul class="sub-menu">
+          <li><a target="_blank" rel="noopener" href="https://www.turnitin.com/login_page.asp">Plagiarism Check (Turnitin)</a></li>
           <li><a href="https://www.dkut.ac.ke/library/index.php/research-tools/">Research Tools</a></li>
           <li><a href="https://www.dkut.ac.ke/library/index.php/apa-reference/">APA Reference</a></li>
           <li><a href="https://www.dkut.ac.ke/library/index.php/google-scholar/">Google Scholar</a></li>
@@ -602,39 +872,39 @@
         </ul>
       </li>
       <li>
-        <a href="#">E-Resources <span class="nav-arrow">&#9662;</span></a>
+        <a href="eresources.html">E-Resources <span class="nav-arrow">&#9662;</span></a>
         <ul class="sub-menu">
+          <li><a href="eresources.html">KLISC 2026 Subscribed Resources</a></li>
           <li><a target="_blank" href="https://elibrarydkut.remotexs.co/user/login">MyLOFT <span class="ext-note">(Off-Campus Access)</span></a></li>
           <li><a target="_blank" href="https://ebookcentral.proquest.com/auth/lib/kuct-ebooks/login.action?returnURL=https%3A%2F%2Febookcentral.proquest.com%2Flib%2Fkuct-ebooks%2Fhome.action%3FebraryDocId%3Dnull">ProQuest Ebook Central</a></li>
-          <li><a href="https://www.dkut.ac.ke/library/index.php/e-books/">E-Books</a></li>
-          <li><a href="https://www.dkut.ac.ke/library/index.php/e-journals/">E-Journals</a></li>
+          <li><a href="eresources.html#ebooks">E-Books</a></li>
+          <li><a href="eresources.html#ejournals">E-Journals</a></li>
           <li><a target="_blank" href="http://library.dkut.ac.ke/">Library Catalogue (OPAC)</a></li>
           <li><a target="_blank" href="https://repository.dkut.ac.ke:8080/xmlui/">Digital Repository</a></li>
-          <li><a target="_blank" href="https://www.turnitin.com/">Plagiarism Check (Turnitin)</a></li>
         </ul>
       </li>
       <li><a href="https://www.dkut.ac.ke/library/index.php/newsletters/">Newsletters</a></li>
-      <li><a href="https://www.dkut.ac.ke/library/index.php/staff-profile/">Staff</a></li>
+      <li><a href="staff.html">Staff</a></li>
       <li><a target="_blank" href="https://www.dkut.ac.ke/">University Website</a></li>
     </ul>
   </nav>
 
-  <!-- Hero Banner Slider (Uses Real ProQuest & MyLOFT Banner Files) -->
+  <!-- Hero Banner Slider -->
   <section class="slider-container" aria-label="Library Banners">
     <button type="button" class="slider-btn slider-prev" onclick="moveSlide(-1)" aria-label="Previous Banner">&#10094;</button>
     <button type="button" class="slider-btn slider-next" onclick="moveSlide(1)" aria-label="Next Banner">&#10095;</button>
 
-    <!-- Slide 1: ProQuest Ebook Central Banner (Replaces COVID-19 Poster) -->
+    <!-- Slide 1: ProQuest Ebook Central Banner -->
     <div class="banner-slide active">
       <a target="_blank" rel="noopener"
          href="https://ebookcentral.proquest.com/auth/lib/kuct-ebooks/login.action?returnURL=https%3A%2F%2Febookcentral.proquest.com%2Flib%2Fkuct-ebooks%2Fhome.action%3FebraryDocId%3Dnull">
         <img src="proquest-banner.jpg"
              onerror="this.onerror=null;this.src='https://www.dkut.ac.ke/library/wp-content/uploads/2019/10/JPG_7808.jpg';"
-             alt="ProQuest Ebook Central – Access Over 500,000 Academic E-Books" />
+             alt="ProQuest Ebook Central – Academic E-Books" />
         <div class="banner-caption">
           <div class="banner-caption-text">
             <strong>ProQuest Ebook Central</strong>
-            <span>Access over 500,000 multidisciplinary academic e-books and textbooks online.</span>
+            <span>Access authoritative multidisciplinary academic e-books and textbooks online 24/7.</span>
           </div>
           <span class="banner-cta">Open ProQuest &rarr;</span>
         </div>
@@ -646,26 +916,26 @@
       <a target="_blank" rel="noopener" href="https://elibrarydkut.remotexs.co/user/login">
         <img src="myloft-banner.jpg"
              onerror="this.onerror=null;this.src='https://www.dkut.ac.ke/library/wp-content/uploads/2019/10/JPG_3369.jpg';"
-             alt="MyLOFT Off-Campus Access to DeKUT E-Resources" />
+             alt="MyLOFT Off-Campus Access" />
         <div class="banner-caption">
           <div class="banner-caption-text">
-            <strong>MyLOFT – Off-Campus E-Resources Access</strong>
-            <span>Log in remotely to access all subscribed e-journals, ProQuest e-books, and databases from anywhere.</span>
+            <strong>MyLOFT – My Library On FingerTips (Off-Campus Access)</strong>
+            <span>Log in remotely to access all subscribed KLISC 2026 e-journals, e-books, and past papers.</span>
           </div>
           <span class="banner-cta">Login to MyLOFT &rarr;</span>
         </div>
       </a>
     </div>
 
-    <!-- Slide 3: DeKUT Main Campus Library -->
+    <!-- Slide 3: Resource Center (RC1) & Batian (RC3) Libraries -->
     <div class="banner-slide">
       <a target="_blank" rel="noopener" href="http://library.dkut.ac.ke/">
         <img src="https://www.dkut.ac.ke/library/wp-content/uploads/2019/10/JPG_3873.jpg"
-             alt="DeKUT Main Campus Library" />
+             alt="DeKUT Subject Libraries – RC1 & Batian Library" />
         <div class="banner-caption">
           <div class="banner-caption-text">
-            <strong>DeKUT Main Campus Library</strong>
-            <span>Explore 60,000 print volumes and digital collections across our two library branches.</span>
+            <strong>Resource Center Library (RC1) &amp; Batian Library (RC3)</strong>
+            <span>400-user seating capacity, discussion zones, Africana &amp; Special Collections, and over 1,000,000 e-resources.</span>
           </div>
           <span class="banner-cta">Search Catalogue &rarr;</span>
         </div>
@@ -673,21 +943,30 @@
     </div>
   </section>
 
-  <!-- Main Content Area (Two-Column WordPress Structure) -->
+  <!-- Main Content Area -->
   <main class="site-main">
 
-    <!-- Left Column: Welcome Message -->
+    <!-- Left Column: Welcome, Mission/Vision & 2026 Statistics -->
     <article class="entry-content">
       <h1>Welcome to DeKUT University Library</h1>
       <p>
-        Welcome to Dedan Kimathi University of Technology University Library. Dedan Kimathi University of Technology University Library is one of the few Universities in the country that is privileged to have adopted and enjoying a wide range of innovative services and systems that are used to necessitate easy access and maximum utilization of library information resources.
+        Welcome to Dedan Kimathi University of Technology University Library. DeKUT University Library is privileged to have adopted a wide range of innovative services and systems that facilitate easy access and maximum utilization of library information resources for teaching, learning, innovation, and research.
       </p>
       <p>
-        The library’s primary responsibility is to assist students and academic staff in the process of transforming information into knowledge; it does this by providing information that is essential for the purpose of teaching, learning, innovation and research. The Library has wide access to information materials that are geared to support teaching, learning, research, and innovation activities for students, academic staff, researchers and the community at large. Currently, the library provides access to approximately 60,000 volumes of print resources, 20,000 databases of electronic journals and over 500,000 electronic books.
+        Our library services are organized across two dedicated subject libraries on the Main Campus: the <strong>Resource Center Library (RC1)</strong> serving <em>Sciences &amp; Technology</em> (housing the Circulation Desk, Reference Section, Africana &amp; Special Collection, and Discussion Zone) and the <strong>Batian Library (RC3)</strong> serving <em>Social Sciences</em> (featuring a dedicated Discussion Area with Wi-Fi and charging extensions).
       </p>
-      <p>
-        Dedan Kimathi University Library operates from the <strong>Main Campus Library</strong>, which comprises two branches serving all DeKUT bonafide students, staff, and researchers. As an information center, we are pleased to serve you and assist you in all your academic endeavors.
-      </p>
+
+      <div class="mission-vision-grid">
+        <div class="mv-box">
+          <h3>Our Mission</h3>
+          <p>To provide competitive, adequate and relevant information services in support of learning, teaching and research.</p>
+        </div>
+        <div class="mv-box vision">
+          <h3>Our Vision</h3>
+          <p>To be an information centre that provides access to quality information that enhances research, training and technological advancement.</p>
+        </div>
+      </div>
+
       <p>
         The University Librarian<br />
         <strong>Dr. Fredrick Otike</strong>
@@ -695,24 +974,43 @@
 
       <div class="collection-summary">
         <div class="collection-item">
-          <strong>60,000+</strong>
-          <span>Print Volumes</span>
+          <strong>400</strong>
+          <span>User Seating Capacity</span>
         </div>
         <div class="collection-item">
           <strong>20,000+</strong>
-          <span>E-Journal Databases</span>
+          <span>Print Books</span>
         </div>
         <div class="collection-item">
-          <strong>500,000+</strong>
-          <span>Electronic Books</span>
+          <strong>1,000,000+</strong>
+          <span>Online Electronic Resources</span>
         </div>
       </div>
     </article>
 
-    <!-- Right Column: Clean Quick Access Sidebar -->
-    <aside aria-label="Quick Digital Portals">
+    <!-- Right Column: Subject Library Hours & Quick Portals -->
+    <aside aria-label="Library Hours and Portals">
       <div class="sidebar-widget">
-        <div class="widget-header">Direct E-Resource Portals</div>
+        <div class="widget-header navy">Subject Libraries &amp; Opening Hours</div>
+        <div class="branch-hours">
+          <div class="branch-block">
+            <div class="branch-title">1. Resource Center Library (RC1)</div>
+            <div class="branch-sub">Sciences &amp; Technology</div>
+            <div><strong>Mon – Fri:</strong> 8:00 AM – 9:00 PM</div>
+            <div><strong>Saturday:</strong> 9:00 AM – 4:00 PM</div>
+            <div><strong>Sun &amp; Public Holidays:</strong> Closed</div>
+          </div>
+          <div class="branch-block">
+            <div class="branch-title">2. Batian Library (RC3)</div>
+            <div class="branch-sub">Social Sciences</div>
+            <div><strong>Mon – Fri:</strong> 8:00 AM – 5:00 PM</div>
+            <div><strong>Sat, Sun &amp; Holidays:</strong> Closed</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-widget">
+        <div class="widget-header">Quick Digital Portals</div>
         <ul class="widget-links">
           <li>
             <a target="_blank" rel="noopener" href="https://elibrarydkut.remotexs.co/user/login">
@@ -721,8 +1019,8 @@
             </a>
           </li>
           <li>
-            <a target="_blank" rel="noopener" href="https://ebookcentral.proquest.com/auth/lib/kuct-ebooks/login.action?returnURL=https%3A%2F%2Febookcentral.proquest.com%2Flib%2Fkuct-ebooks%2Fhome.action%3FebraryDocId%3Dnull">
-              <span>ProQuest Ebook Central</span>
+            <a href="eresources.html">
+              <span>KLISC 2026 E-Resources List</span>
               <span>&rarr;</span>
             </a>
           </li>
@@ -739,63 +1037,104 @@
             </a>
           </li>
           <li>
-            <a target="_blank" rel="noopener" href="https://www.turnitin.com/">
+            <a target="_blank" rel="noopener" href="https://www.turnitin.com/login_page.asp">
               <span>Turnitin Plagiarism Check</span>
               <span>&rarr;</span>
             </a>
           </li>
         </ul>
       </div>
-
-      <div class="sidebar-widget">
-        <div class="widget-header">Library Location</div>
-        <div class="widget-body">
-          <p><strong>Main Campus Library</strong> (Two Branches)</p>
-          <p>Dedan Kimathi University of Technology, Nyeri.</p>
-        </div>
-      </div>
     </aside>
 
   </main>
 
-  <!-- Footer -->
+  <!-- Slim, Compact Footer -->
   <footer class="site-footer">
-    <div class="footer-widgets">
-      <div class="footer-col">
-        <h3>Research &amp; Student Guides</h3>
-        <ul>
-          <li><a href="https://www.dkut.ac.ke/library/index.php/apa-reference/">APA Reference Guide</a></li>
-          <li><a href="https://www.dkut.ac.ke/library/index.php/research-tools/">Research Tools</a></li>
-          <li><a href="https://www.dkut.ac.ke/library/index.php/google-scholar/">Google Scholar</a></li>
-          <li><a href="https://www.dkut.ac.ke/library/index.php/information-literacy/">Information Literacy</a></li>
-          <li><a href="https://www.dkut.ac.ke/library/index.php/rules-and-regulations/">Rules and Regulations</a></li>
-        </ul>
+    <div class="footer-compact-row">
+      <div class="footer-links-inline">
+        <a href="https://www.dkut.ac.ke/library/index.php/apa-reference/">APA Reference</a>
+        <a href="https://www.dkut.ac.ke/library/index.php/research-tools/">Research Tools</a>
+        <a href="https://www.dkut.ac.ke/library/index.php/information-literacy/">Information Literacy</a>
+        <a href="https://www.dkut.ac.ke/library/index.php/rules-and-regulations/">Rules &amp; Regulations</a>
+        <a target="_blank" href="https://www.dkut.ac.ke/library/wp-content/uploads/2020/06/library-brochure.pdf">Library Brochure</a>
       </div>
-
-      <div class="footer-col">
-        <h3>Open Hours</h3>
-        <p><strong>Weekdays:</strong><br />8:00am – 9:00pm</p>
-        <p><strong>Saturday:</strong><br />9:00am – 4:00pm</p>
-        <p><strong>Sundays &amp; Public Holidays:</strong><br />Closed</p>
-      </div>
-
-      <div class="footer-col">
-        <h3>Contacts</h3>
-        <p><strong>Location:</strong> Main Campus Library (2 Branches)</p>
-        <p><strong>Email:</strong> <a href="mailto:librarian@dkut.ac.ke">librarian@dkut.ac.ke</a></p>
-        <p><strong>Phone:</strong> +254-724-245-756</p>
-        <p><strong>Ext line:</strong> 1072</p>
+      <div>
+        <strong>Support:</strong> <a href="mailto:libraryservices@dkut.ac.ke" style="color:#d4a017;">libraryservices@dkut.ac.ke</a> &nbsp;|&nbsp;
+        <strong>WhatsApp / Tel:</strong> +254-724-245-756 (Ext. 1072)
       </div>
     </div>
-
-    <div class="footer-bottom">
-      Copyright &copy; 2026 DeKUT Library
+    <div class="footer-bottom-strip">
+      <span>Dedan Kimathi University of Technology Library &bull; Resource Center (RC1) &amp; Batian Library (RC3)</span>
+      <span>Copyright &copy; 2026 DeKUT Library</span>
     </div>
   </footer>
 
 </div>
 
+<!-- Interactive Library AI Assistant / Ask a Librarian Widget -->
+<button type="button" class="chat-launcher" onclick="document.getElementById('libChatWindow').classList.toggle('open')">
+  &#128172; Ask a Librarian
+</button>
+
+<div class="chat-window" id="libChatWindow" role="dialog" aria-label="DeKUT Library Assistant">
+  <div class="chat-header">
+    <div>
+      <strong>DeKUT Library Assistant</strong>
+      <span>Instant help &bull; Live support via WhatsApp &amp; Email</span>
+    </div>
+    <button type="button" class="chat-close" onclick="document.getElementById('libChatWindow').classList.remove('open')">&times;</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="bot-msg">
+      Hello! Welcome to DeKUT Library. Ask me about opening hours (RC1 or Batian), off-campus MyLOFT login, KLISC 2026 databases, or Turnitin—or chat directly with a librarian below.
+    </div>
+  </div>
+
+  <div class="chat-quick-btns">
+    <button type="button" class="chat-chip" onclick="askPreset('hours')">Opening Hours</button>
+    <button type="button" class="chat-chip" onclick="askPreset('myloft')">Off-Campus Access</button>
+    <button type="button" class="chat-chip" onclick="askPreset('turnitin')">Turnitin</button>
+    <button type="button" class="chat-chip" onclick="askPreset('databases')">2026 Databases</button>
+  </div>
+
+  <form class="chat-input-row" onsubmit="sendUserChat(event)">
+    <input type="text" id="chatInput" placeholder="Type your library question..." required />
+    <button type="submit">Send</button>
+  </form>
+
+  <div class="chat-direct-bar">
+    <a target="_blank" rel="noopener" href="https://wa.me/254724245756">WhatsApp: 0724 245 756</a>
+    <a href="mailto:libraryservices@dkut.ac.ke">libraryservices@dkut.ac.ke</a>
+  </div>
+</div>
+
 <script>
+  // Live Open/Closed Status Calculator (EAT / UTC+3)
+  function updateLibraryStatus() {
+    const now = new Date();
+    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const eat = new Date(utc + (3600000 * 3));
+    const day = eat.getDay(); // 0 = Sun, 1-5 = Mon-Fri, 6 = Sat
+    const hour = eat.getHours();
+
+    // RC1: Mon-Fri 8-21, Sat 9-16
+    let rc1Open = false;
+    if (day >= 1 && day <= 5 && hour >= 8 && hour < 21) rc1Open = true;
+    if (day === 6 && hour >= 9 && hour < 16) rc1Open = true;
+
+    // Batian (RC3): Mon-Fri 8-17
+    let rc3Open = false;
+    if (day >= 1 && day <= 5 && hour >= 8 && hour < 17) rc3Open = true;
+
+    document.getElementById('rc1Status').textContent = rc1Open ? 'Open Now' : 'Closed';
+    if (!rc1Open) document.getElementById('rc1Dot').classList.add('closed');
+
+    document.getElementById('rc3Status').textContent = rc3Open ? 'Open Now' : 'Closed';
+    if (!rc3Open) document.getElementById('rc3Dot').classList.add('closed');
+  }
+  updateLibraryStatus();
+
   // Banner Slider
   let slideIdx = 0;
   const slides = document.querySelectorAll('.banner-slide');
@@ -847,6 +1186,56 @@
     } else {
       window.open('https://cse.google.com/cse?cx=008211478152120614474:ifjjbakw0ck&q=' + q, '_blank');
     }
+  }
+
+  // Interactive Library Assistant Logic
+  const botReplies = {
+    hours: '<strong>Resource Center Library (RC1 – Sciences &amp; Tech):</strong> Mon–Fri 8:00 AM – 9:00 PM, Sat 9:00 AM – 4:00 PM.<br><strong>Batian Library (RC3 – Social Sciences):</strong> Mon–Fri 8:00 AM – 5:00 PM (Closed weekends).',
+    myloft: 'When off-campus, log in at <a target="_blank" href="https://elibrarydkut.remotexs.co/user/login">elibrarydkut.remotexs.co</a> using your DeKUT email to access all KLISC 2026 e-books and e-journals.',
+    turnitin: 'Turnitin is listed under <strong>Research Support</strong> in the top menu, or click <a target="_blank" href="https://www.turnitin.com/login_page.asp">Turnitin Login</a>. For class enrollment keys, email <strong>libraryservices@dkut.ac.ke</strong>.',
+    databases: 'DeKUT subscribes to 28+ KLISC 2026 resources including ProQuest Ebook Central, IEEE Xplore, Wolters Kluwer LWW Health Library, EBSCOhost, Wiley, and Taylor &amp; Francis. Open the <strong>E-Resources</strong> tab to browse all.'
+  };
+
+  function appendMessage(text, isUser) {
+    const box = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = isUser ? 'user-msg' : 'bot-msg';
+    div.innerHTML = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function askPreset(topic) {
+    const labels = {
+      hours: 'What are the library opening hours?',
+      myloft: 'How do I access e-resources off-campus?',
+      turnitin: 'How do I access Turnitin?',
+      databases: 'Which 2026 databases are available?'
+    };
+    appendMessage(labels[topic], true);
+    setTimeout(() => appendMessage(botReplies[topic], false), 250);
+  }
+
+  function sendUserChat(e) {
+    e.preventDefault();
+    const input = document.getElementById('chatInput');
+    const raw = input.value.trim();
+    if (!raw) return;
+    appendMessage(raw, true);
+    input.value = '';
+
+    const q = raw.toLowerCase();
+    let reply = 'For personalized assistance, please WhatsApp our library desk at <strong>0724 245 756</strong> or email <strong>libraryservices@dkut.ac.ke</strong>.';
+    if (q.includes('hour') || q.includes('open') || q.includes('close') || q.includes('time') || q.includes('batian') || q.includes('rc1')) {
+      reply = botReplies.hours;
+    } else if (q.includes('off') || q.includes('myloft') || q.includes('remote') || q.includes('home') || q.includes('login')) {
+      reply = botReplies.myloft;
+    } else if (q.includes('turnitin') || q.includes('plagiar')) {
+      reply = botReplies.turnitin;
+    } else if (q.includes('book') || q.includes('journal') || q.includes('klisc') || q.includes('database') || q.includes('proquest') || q.includes('wolter')) {
+      reply = botReplies.databases;
+    }
+    setTimeout(() => appendMessage(reply, false), 300);
   }
 </script>
 
