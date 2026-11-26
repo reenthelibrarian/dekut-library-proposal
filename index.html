@@ -85,7 +85,7 @@
     /* Header Search Box */
     .header-search {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
     }
 
     .search-scope-tabs {
@@ -540,7 +540,7 @@
     </div>
   </div>
 
-  <!-- Header: Logo & Integrated Search -->
+  <!-- Header: Logo & 3-Tab Discovery Search -->
   <header class="site-header">
     <a href="https://www.dkut.ac.ke/library/" class="site-logo">
       <img src="https://www.dkut.ac.ke/library/wp-content/uploads/2020/06/library-logo.fw_.png" alt="DeKUT Library Logo" />
@@ -548,14 +548,22 @@
 
     <div class="header-search">
       <div class="search-scope-tabs">
-        <button type="button" class="scope-btn active" onclick="setScope('ejournals', this)">E-Journals</button>
-        <button type="button" class="scope-btn" onclick="setScope('opac', this)">Library Catalogue</button>
+        <button type="button" class="scope-btn active" onclick="setScope('opac', this)">Library Catalogue</button>
         <button type="button" class="scope-btn" onclick="setScope('repo', this)">Digital Repository</button>
+        <button type="button" class="scope-btn" onclick="setScope('eresources', this)">E-Resources</button>
       </div>
-      <form class="search-input-group" onsubmit="runSearch(event)">
-        <input type="text" id="searchQuery" placeholder="Search electronic journals and articles..." required />
+
+      <!-- Standard Search Form (Default: Library Catalogue, Digital Repository, & GitHub Preview Fallback) -->
+      <form class="search-input-group" id="customSearchForm" onsubmit="runSearch(event)">
+        <input type="text" id="searchQuery" placeholder="Search print books in Library Catalogue (OPAC)..." required />
         <button type="submit">Search</button>
       </form>
+
+      <!-- Real DeKUT Enhanced by Google Search (Active on dkut.ac.ke under E-Resources) -->
+      <div id="googleSearchContainer" style="display:none;">
+        <script async src="https://cse.google.com/cse.js?cx=008211478152120614474:ifjjbakw0ck"></script>
+        <div class="gcse-search"></div>
+      </div>
     </div>
   </header>
 
@@ -800,19 +808,31 @@
 
   setInterval(() => moveSlide(1), 6000);
 
-  // Header Search Tabs
-  let currentScope = 'ejournals';
+  // Header Search Tabs (1. Library Catalogue, 2. Digital Repository, 3. E-Resources)
+  let currentScope = 'opac';
   const scopePlaceholders = {
-    ejournals: 'Search electronic journals and articles...',
     opac: 'Search print books in Library Catalogue (OPAC)...',
-    repo: 'Search DeKUT theses and publications in Repository...'
+    repo: 'Search DeKUT theses and publications in Repository...',
+    eresources: 'Search subscribed E-Books & E-Journals (Enhanced by Google)...'
   };
 
   function setScope(scope, btn) {
     currentScope = scope;
     document.querySelectorAll('.scope-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById('searchQuery').placeholder = scopePlaceholders[scope];
+
+    const googleBox = document.getElementById('googleSearchContainer');
+    const customForm = document.getElementById('customSearchForm');
+    const isLiveDkut = window.location.hostname.includes('dkut.ac.ke');
+
+    if (scope === 'eresources' && isLiveDkut) {
+      googleBox.style.display = 'block';
+      customForm.style.display = 'none';
+    } else {
+      googleBox.style.display = 'none';
+      customForm.style.display = 'flex';
+      document.getElementById('searchQuery').placeholder = scopePlaceholders[scope];
+    }
   }
 
   function runSearch(e) {
@@ -820,12 +840,12 @@
     const q = encodeURIComponent(document.getElementById('searchQuery').value.trim());
     if (!q) return;
 
-    if (currentScope === 'ejournals') {
-      window.open('https://cse.google.com/cse?cx=008211478152120614474:ifjjbakw0ck&q=' + q, '_blank');
-    } else if (currentScope === 'opac') {
+    if (currentScope === 'opac') {
       window.open('http://library.dkut.ac.ke/cgi-bin/koha/opac-search.pl?q=' + q, '_blank');
-    } else {
+    } else if (currentScope === 'repo') {
       window.open('https://repository.dkut.ac.ke:8080/xmlui/discover?query=' + q, '_blank');
+    } else {
+      window.open('https://cse.google.com/cse?cx=008211478152120614474:ifjjbakw0ck&q=' + q, '_blank');
     }
   }
 </script>
